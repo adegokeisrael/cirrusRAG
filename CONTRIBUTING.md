@@ -12,9 +12,9 @@ make test lint
 ## Ground rules
 
 * **Never weaken access control, audit or verification** to improve a metric. Access control is not an ablation option.
-* **Measure changes.** Run `make eval` and include the metric changes in your pull request. Do not tune against the held-out split (`queries_holdout.jsonl`); if you must change it, add a new held-out split and say so.
+* **Measure changes.** Run `make eval` and include the metric changes in your pull request. Do not tune against the held out split (`queries_holdout.jsonl`); if you must change it, add a new held out split and say so.
 * **Keep research-critical logic explicit.** The planner, evidence engine, sufficiency controller and metrics should stay plain, testable Python.
-* **Keep the default install dependency-free.** New backends and models go behind optional extras with lazy imports.
+* **Keep the default install dependency free.** New backends and models go behind optional extras with lazy imports.
 * **Avoid overclaiming** in documentation. State what was measured, on what data and with what uncertainty.
 
 ## Adding things
