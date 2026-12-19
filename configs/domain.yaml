@@ -1,0 +1,101 @@
+# Domain model (semantic layer) for the demo organisation "Acme".
+# Replace with your own entities, metrics and scope dimensions. This file
+# drives query decomposition, claim extraction and conflict keys.
+
+organisation_terms: [company, organisation, organization, firm, group-wide, company-wide]
+
+entities:
+  department:
+    terms: [department, departments, business unit, business units, team, teams]
+    members:
+      Engineering: [engineering, eng, engineers]
+      Finance: [finance, finance department]
+      HR: [hr, human resources, people team]
+      Legal: [legal, legal department]
+      Operations: [operations, ops]
+
+metrics:
+  infrastructure_spend:
+    label: infrastructure spend
+    kind: financial
+    unit: currency
+    synonyms: [infrastructure spend, infrastructure expenditure, infrastructure costs, spend on infrastructure, spent on infrastructure, infrastructure]
+    record_values: [infrastructure]
+  software_spend:
+    label: software spend
+    kind: financial
+    unit: currency
+    synonyms: [software spend, software expenditure, spend on software, spent on software, software licences, software licenses, software]
+    record_values: [software]
+  contract_value:
+    label: contract value
+    kind: financial
+    unit: currency
+    synonyms: [contract worth, contract value, contract is worth, total contract value, contract]
+  invoice_amount:
+    label: invoice amount
+    kind: financial
+    unit: currency
+    synonyms: [invoice amount]
+  annual_leave_days:
+    label: annual leave entitlement
+    kind: policy
+    unit: days
+    synonyms: [annual leave, holiday entitlement, days of leave per year, leave entitlement]
+  leave_carry_over_days:
+    label: leave carry-over
+    kind: policy
+    unit: days
+    synonyms: [carried over, carry over, carry-over, carryover]
+  remote_days_per_week:
+    label: remote working days per week
+    kind: policy
+    unit: days
+    synonyms: [work remotely, remote working, remote work, working from home]
+  travel_allowance_daily:
+    label: daily travel allowance
+    kind: policy
+    unit: currency
+    synonyms: [daily travel allowance, travel allowance, per diem]
+  procurement_threshold:
+    label: procurement threshold
+    kind: policy
+    unit: currency
+    synonyms: [procurement threshold]
+  record_retention:
+    label: record retention period
+    kind: policy
+    unit: years
+    synonyms: [retained, retention, kept for]
+  password_min_length:
+    label: minimum password length
+    kind: policy
+    unit: characters
+    synonyms: [password length, passwords must be at least, minimum password length, password]
+  on_call_allowance:
+    label: on-call allowance
+    kind: policy
+    unit: currency
+    synonyms: [on-call allowance, on call allowance, standby allowance]
+  salary_band_max:
+    label: salary band
+    kind: policy
+    unit: currency
+    synonyms: [salary band, pay band, salary range]
+  bonus:
+    label: bonus
+    kind: financial
+    unit: currency
+    synonyms: [annual bonus, bonus]
+
+scopes:
+  grade:
+    junior: [junior, graduate]
+    senior: [senior]
+    principal: [principal, staff engineer]
+  record_type:
+    client: [client records, customer records]
+    employee: [employee records, personnel records, staff records]
+  travel_type:
+    domestic: [domestic, within the country, local travel]
+    international: [international, overseas, abroad, foreign]

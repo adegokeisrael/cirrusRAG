@@ -1,0 +1,11 @@
+# Same comparison with a real LLM generator shared by every system.
+# export CIRRUS_LLM_API_KEY=...   (or run Ollama locally)
+run_name: acme_pilot_llm
+dataset: evaluation/datasets/acme/dataset.yaml
+overrides:
+  llm:
+    provider: ${CIRRUS_LLM_PROVIDER:-ollama}
+    model: ${CIRRUS_LLM_MODEL:-qwen2.5:7b-instruct}
+    base_url: ${CIRRUS_LLM_BASE_URL:-}
+    api_key: ${CIRRUS_LLM_API_KEY:-}
+systems: [hybrid_rerank, iterative_rag, cirrus_full]

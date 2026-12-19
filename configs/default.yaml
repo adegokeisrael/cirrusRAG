@@ -1,0 +1,99 @@
+# CIRRUS-RAG default configuration.
+# Runs with zero external services: local store, in-memory vector and BM25
+# indexes, hashing embeddings and the deterministic extractive generator.
+# See configs/production.example.yaml for a Qdrant + OpenSearch + PostgreSQL
+# + hosted/local LLM deployment. Any string may use ${ENV_VAR:-default}.
+
+system_name: cirrus
+data_dir: ${CIRRUS_DATA_DIR:-data}
+domain_file: configs/domain.yaml
+governance_file: configs/governance.yaml
+
+storage:
+  backend: local            # local | sql
+  sql_url: ${CIRRUS_SQL_URL:-sqlite:///data/cirrus.db}
+
+indexes:
+  vector: memory            # memory | qdrant
+  lexical: memory           # memory | opensearch
+
+embeddings:
+  provider: hashing         # hashing | sentence_transformers | openai
+  model: BAAI/bge-m3
+  dim: 768
+
+reranker:
+  provider: lexical         # none | lexical | cross_encoder
+
+llm:
+  provider: ${CIRRUS_LLM_PROVIDER:-extractive}   # extractive | openai | anthropic | ollama
+  model: ${CIRRUS_LLM_MODEL:-gpt-4o-mini}
+  base_url: ${CIRRUS_LLM_BASE_URL:-}
+  api_key: ${CIRRUS_LLM_API_KEY:-}
+  temperature: 0.0
+  max_tokens: 800
+
+chunking:
+  max_words: 180
+  overlap_sentences: 1
+
+retrieval:
+  top_k: 8
+  rrf_k: 60
+  strategies: [vector, lexical]
+  rerank: true
+  graph_expansion: true
+  graph_hops: 1
+  max_rounds: 3
+  candidate_multiplier: 3
+
+modules:                    # switch off for ablation studies
+  adaptive: true
+  temporal: true
+  authority: true
+  integrity: true
+  conflict: true
+  sufficiency: true
+  verification: true
+  injection_guard: true
+  dedupe: true
+
+sufficiency:
+  mode: cirrus              # cirrus | always_answer | naive_iterative
+  partial_threshold: 0.5    # minimum coverage for a qualified (partial) answer
+  min_authority: 0.5        # below this, support counts as weak
+  min_relevance: 0.45       # IDF-weighted term coverage for open slots
+  on_unresolved_conflict: disclose   # disclose | abstain
+
+scoring:                    # provisional weights: calibrate on annotated data
+  weights: {authority: 0.25, temporal: 0.2, integrity: 0.15, relevance: 0.3, consistency: 0.1}
+  min_suitability: 0.3
+
+conflicts:
+  numeric_tolerance: 0.005
+  authority_margin: 0.15
+
+generation:
+  mode: cirrus              # cirrus | naive (baselines)
+  max_evidence: 8
+  max_snippet_chars: 400
+
+verification:
+  min_support_overlap: 0.5
+  action_on_failure: fallback   # fallback | flag
+
+security:
+  auth_mode: ${CIRRUS_AUTH_MODE:-api_key}   # api_key | trusted_headers | dev
+  principals_file: ${CIRRUS_PRINCIPALS_FILE:-configs/principals.yaml}
+  trusted_header_secret: ${CIRRUS_GATEWAY_SECRET:-}
+  allow_debug: false
+
+audit:
+  enabled: true
+  path: ${CIRRUS_AUDIT_PATH:-data/audit/audit.jsonl}
+  store_query_text: false
+
+observability:
+  otel: false
+  service_name: cirrus-rag
+  log_level: INFO

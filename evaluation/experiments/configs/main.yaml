@@ -1,0 +1,20 @@
+# Main comparison: baselines, ablations and the full system on the Acme pilot.
+run_name: acme_pilot_main
+dataset: evaluation/datasets/acme/dataset.yaml
+# settings: configs/default.yaml   # optional: base configuration file
+# overrides:                        # optional: applied to every system
+#   llm: {provider: openai, model: gpt-4o-mini}
+systems:
+  - naive_vector
+  - hybrid
+  - hybrid_rerank
+  - graph_rag
+  - iterative_rag
+  - cirrus_no_temporal
+  - cirrus_no_authority
+  - cirrus_no_conflict
+  - cirrus_no_sufficiency
+  - cirrus_fixed_retrieval
+  - cirrus_no_verification
+  - cirrus_no_injection_guard
+  - cirrus_full

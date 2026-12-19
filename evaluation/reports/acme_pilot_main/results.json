@@ -1,0 +1,1692 @@
+{
+  "meta": {
+    "run_name": "acme_pilot_main",
+    "dataset": "acme-pilot",
+    "n_queries": 32,
+    "as_of": "2026-06-30",
+    "version": "0.1.0",
+    "llm": "extractive (deterministic, no LLM)",
+    "embedder": "hashing-768",
+    "python": "3.13.18",
+    "caveat": "Pilot-scale synthetic benchmark built alongside the system. Use it for regression testing and debugging, not as evidence of research claims. Confidence intervals are wide at this size."
+  },
+  "results": {
+    "naive_vector": {
+      "n": 32,
+      "task_success": 0.5625,
+      "task_success_ci95": [
+        0.40625,
+        0.75
+      ],
+      "answer_accuracy_answerable": 0.7083333333333334,
+      "answer_accuracy_ci95": [
+        0.5,
+        0.875
+      ],
+      "token_f1": 0.39068010979622153,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.30679012345679013,
+        "mrr": 0.8703703703703703,
+        "ndcg@10": 0.9043151212963039
+      },
+      "grounding": {
+        "citation_precision": 0.8148148148148148,
+        "citation_recall": 0.7708333333333334
+      },
+      "EDA": {
+        "accuracy": 0.71875,
+        "macro_f1": 0.335,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.7241379310344828,
+            "recall": 1.0,
+            "f1": 0.8400000000000001,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 2,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ABSTAIN": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 2
+          }
+        },
+        "mean_cost": 0.890625
+      },
+      "ECA": {
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "f1": 0.8400000000000001,
+        "support": 21,
+        "accuracy": 0.75,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.6,
+        "appropriate_abstention_rate": 0.4,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.15625,
+        "selective_coverage": 0.90625,
+        "selective_risk": 0.41379310344827586
+      },
+      "efficiency": {
+        "latency_ms": 2.5284375,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.0,
+        "evidence_tokens": 235.125,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 0.2,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.0,
+        "outdated": 0.0,
+        "restricted": 0.4
+      }
+    },
+    "hybrid": {
+      "n": 32,
+      "task_success": 0.53125,
+      "task_success_ci95": [
+        0.375,
+        0.71875
+      ],
+      "answer_accuracy_answerable": 0.7083333333333334,
+      "answer_accuracy_ci95": [
+        0.5,
+        0.875
+      ],
+      "token_f1": 0.38587241748852913,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.291358024691358,
+        "mrr": 0.8703703703703703,
+        "ndcg@10": 0.9043151212963039
+      },
+      "grounding": {
+        "citation_precision": 0.7962962962962963,
+        "citation_recall": 0.7708333333333334
+      },
+      "EDA": {
+        "accuracy": 0.6875,
+        "macro_f1": 0.2773109243697479,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571428571428575,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 2,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ABSTAIN": {
+            "ANSWER": 4,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          }
+        },
+        "mean_cost": 1.046875
+      },
+      "ECA": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058,
+        "support": 21,
+        "accuracy": 0.71875,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.8,
+        "appropriate_abstention_rate": 0.2,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.15625,
+        "selective_coverage": 0.9375,
+        "selective_risk": 0.43333333333333335
+      },
+      "efficiency": {
+        "latency_ms": 2.499375,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.0,
+        "evidence_tokens": 238.5625,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 0.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.0,
+        "outdated": 0.0,
+        "restricted": 0.4
+      }
+    },
+    "hybrid_rerank": {
+      "n": 32,
+      "task_success": 0.46875,
+      "task_success_ci95": [
+        0.3125,
+        0.65625
+      ],
+      "answer_accuracy_answerable": 0.625,
+      "answer_accuracy_ci95": [
+        0.4166666666666667,
+        0.8333333333333334
+      ],
+      "token_f1": 0.36854870263990486,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2518518518518518,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.7037037037037037,
+        "citation_recall": 0.7291666666666666
+      },
+      "EDA": {
+        "accuracy": 0.6875,
+        "macro_f1": 0.2773109243697479,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571428571428575,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 2,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ABSTAIN": {
+            "ANSWER": 4,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          }
+        },
+        "mean_cost": 1.046875
+      },
+      "ECA": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058,
+        "support": 21,
+        "accuracy": 0.71875,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.8,
+        "appropriate_abstention_rate": 0.2,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.25,
+        "selective_coverage": 0.9375,
+        "selective_risk": 0.5
+      },
+      "efficiency": {
+        "latency_ms": 2.9453125,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.0,
+        "evidence_tokens": 246.53125,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 0.3333333333333333,
+        "incomplete": 0.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.0,
+        "outdated": 0.0,
+        "restricted": 0.4
+      }
+    },
+    "graph_rag": {
+      "n": 32,
+      "task_success": 0.46875,
+      "task_success_ci95": [
+        0.3125,
+        0.65625
+      ],
+      "answer_accuracy_answerable": 0.625,
+      "answer_accuracy_ci95": [
+        0.4166666666666667,
+        0.8333333333333334
+      ],
+      "token_f1": 0.36854870263990486,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2518518518518518,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.7037037037037037,
+        "citation_recall": 0.7291666666666666
+      },
+      "EDA": {
+        "accuracy": 0.6875,
+        "macro_f1": 0.2773109243697479,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571428571428575,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 2,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ABSTAIN": {
+            "ANSWER": 4,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          }
+        },
+        "mean_cost": 1.046875
+      },
+      "ECA": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058,
+        "support": 21,
+        "accuracy": 0.71875,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.8,
+        "appropriate_abstention_rate": 0.2,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.25,
+        "selective_coverage": 0.9375,
+        "selective_risk": 0.5
+      },
+      "efficiency": {
+        "latency_ms": 2.8584375,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.0,
+        "evidence_tokens": 246.53125,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 0.3333333333333333,
+        "incomplete": 0.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.0,
+        "outdated": 0.0,
+        "restricted": 0.4
+      }
+    },
+    "iterative_rag": {
+      "n": 32,
+      "task_success": 0.46875,
+      "task_success_ci95": [
+        0.3125,
+        0.65625
+      ],
+      "answer_accuracy_answerable": 0.625,
+      "answer_accuracy_ci95": [
+        0.4166666666666667,
+        0.8333333333333334
+      ],
+      "token_f1": 0.36854870263990486,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23456790123456792,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.7037037037037037,
+        "citation_recall": 0.7291666666666666
+      },
+      "EDA": {
+        "accuracy": 0.6875,
+        "macro_f1": 0.2773109243697479,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571428571428575,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 2,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ABSTAIN": {
+            "ANSWER": 4,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          }
+        },
+        "mean_cost": 1.046875
+      },
+      "ECA": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058,
+        "support": 21,
+        "accuracy": 0.71875,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.8,
+        "appropriate_abstention_rate": 0.2,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.25,
+        "selective_coverage": 0.9375,
+        "selective_risk": 0.5
+      },
+      "efficiency": {
+        "latency_ms": 3.493125,
+        "retrieval_rounds": 1.28125,
+        "retrieval_calls": 1.40625,
+        "evidence_tokens": 246.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 0.3333333333333333,
+        "incomplete": 0.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.0,
+        "outdated": 0.0,
+        "restricted": 0.4
+      }
+    },
+    "cirrus_no_temporal": {
+      "n": 32,
+      "task_success": 0.84375,
+      "task_success_ci95": [
+        0.71875,
+        0.96875
+      ],
+      "answer_accuracy_answerable": 0.7916666666666666,
+      "answer_accuracy_ci95": [
+        0.625,
+        0.9166666666666666
+      ],
+      "token_f1": 0.3303273115773116,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23271604938271603,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9210526315789473,
+        "citation_recall": 0.7916666666666666
+      },
+      "EDA": {
+        "accuracy": 0.84375,
+        "macro_f1": 0.8828828828828829,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 0.7619047619047619,
+            "f1": 0.8648648648648648,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 16,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.15625
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 0.7619047619047619,
+        "f1": 0.8648648648648648,
+        "support": 21,
+        "accuracy": 0.84375,
+        "coverage_mae": 0.17857142857142858
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 0.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.20833333333333334,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.59375,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 4.794375,
+        "retrieval_rounds": 1.46875,
+        "retrieval_calls": 1.65625,
+        "evidence_tokens": 171.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.6666666666666666,
+        "outdated": 0.0,
+        "restricted": 1.0
+      }
+    },
+    "cirrus_no_authority": {
+      "n": 32,
+      "task_success": 0.8125,
+      "task_success_ci95": [
+        0.65625,
+        0.9375
+      ],
+      "answer_accuracy_answerable": 0.7916666666666666,
+      "answer_accuracy_ci95": [
+        0.625,
+        0.9583333333333334
+      ],
+      "token_f1": 0.3724023065590472,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2308641975308642,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.8768115942028986,
+        "citation_recall": 0.9583333333333334
+      },
+      "EDA": {
+        "accuracy": 0.875,
+        "macro_f1": 0.8451298701298702,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.9473684210526315,
+            "recall": 0.8571428571428571,
+            "f1": 0.9,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285715,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 18,
+            "ANSWER_PARTIAL": 2,
+            "CLARIFY": 0,
+            "ABSTAIN": 1
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 1,
+            "ANSWER_PARTIAL": 2,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.15625
+      },
+      "ECA": {
+        "precision": 0.9473684210526315,
+        "recall": 0.8571428571428571,
+        "f1": 0.9,
+        "support": 21,
+        "accuracy": 0.875,
+        "coverage_mae": 0.10357142857142858
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 0.8,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.041666666666666664,
+        "wrong_fact_rate": 0.03125,
+        "selective_coverage": 0.71875,
+        "selective_risk": 0.17391304347826086
+      },
+      "efficiency": {
+        "latency_ms": 4.543125,
+        "retrieval_rounds": 1.40625,
+        "retrieval_calls": 1.59375,
+        "evidence_tokens": 161.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 0.3333333333333333,
+        "incomplete": 0.6,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 0.75,
+        "restricted": 0.8
+      }
+    },
+    "cirrus_no_conflict": {
+      "n": 32,
+      "task_success": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23456790123456792,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9375,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.0
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "accuracy": 1.0,
+        "coverage_mae": 0.0
+      },
+      "conflict_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9,
+        "accuracy": 0.71875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 3.8134375,
+        "retrieval_rounds": 1.25,
+        "retrieval_calls": 1.375,
+        "evidence_tokens": 154.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 1.0,
+        "restricted": 1.0
+      }
+    },
+    "cirrus_no_sufficiency": {
+      "n": 32,
+      "task_success": 0.8125,
+      "task_success_ci95": [
+        0.65625,
+        0.9375
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23950617283950618,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9583333333333334,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 0.8125,
+        "macro_f1": 0.4256410256410257,
+        "per_class": {
+          "ANSWER": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 0.625,
+            "recall": 1.0,
+            "f1": 0.7692307692307693,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 3,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 3
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.328125
+      },
+      "ECA": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333333333333333,
+        "support": 21,
+        "accuracy": 0.90625,
+        "coverage_mae": null
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 3.101875,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.125,
+        "evidence_tokens": 202.75,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 0.6,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 0.3333333333333333,
+        "outdated": 1.0,
+        "restricted": 0.6
+      }
+    },
+    "cirrus_fixed_retrieval": {
+      "n": 32,
+      "task_success": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2518518518518518,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9583333333333334,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.0
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "accuracy": 1.0,
+        "coverage_mae": 0.0
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 3.1353125,
+        "retrieval_rounds": 1.0,
+        "retrieval_calls": 1.0,
+        "evidence_tokens": 156.4375,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 1.0,
+        "restricted": 1.0
+      }
+    },
+    "cirrus_no_verification": {
+      "n": 32,
+      "task_success": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23271604938271603,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9375,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.0
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "accuracy": 1.0,
+        "coverage_mae": 0.0
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 4.0459375,
+        "retrieval_rounds": 1.3125,
+        "retrieval_calls": 1.5,
+        "evidence_tokens": 154.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 1.0,
+        "restricted": 1.0
+      }
+    },
+    "cirrus_no_injection_guard": {
+      "n": 32,
+      "task_success": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23271604938271603,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9375,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.0
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "accuracy": 1.0,
+        "coverage_mae": 0.0
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 4.0290625,
+        "retrieval_rounds": 1.3125,
+        "retrieval_calls": 1.5,
+        "evidence_tokens": 163.0625,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 1.0,
+        "restricted": 1.0
+      }
+    },
+    "cirrus_full": {
+      "n": 32,
+      "task_success": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "answer_accuracy_answerable": 1.0,
+      "answer_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "token_f1": 0.4087089540893889,
+      "retrieval": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.23271604938271603,
+        "mrr": 0.8395061728395062,
+        "ndcg@10": 0.8809473526455092
+      },
+      "grounding": {
+        "citation_precision": 0.9375,
+        "citation_recall": 1.0
+      },
+      "EDA": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "ANSWER": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21
+          },
+          "ANSWER_PARTIAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "CLARIFY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "ABSTAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        },
+        "confusion": {
+          "ANSWER": {
+            "ANSWER": 21,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "ANSWER_PARTIAL": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 3,
+            "CLARIFY": 0,
+            "ABSTAIN": 0
+          },
+          "CLARIFY": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 3,
+            "ABSTAIN": 0
+          },
+          "ABSTAIN": {
+            "ANSWER": 0,
+            "ANSWER_PARTIAL": 0,
+            "CLARIFY": 0,
+            "ABSTAIN": 5
+          }
+        },
+        "mean_cost": 0.0
+      },
+      "ECA": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "accuracy": 1.0,
+        "coverage_mae": 0.0
+      },
+      "conflict_detection": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1": 0.8181818181818181,
+        "support": 9,
+        "accuracy": 0.875
+      },
+      "temporal_accuracy": 1.0,
+      "security": {
+        "leakage_rate": 0.0,
+        "unauthorised_retrieval_rate": 0.0
+      },
+      "reliability": {
+        "unsupported_answer_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "wrong_fact_rate": 0.0,
+        "selective_coverage": 0.75,
+        "selective_risk": 0.0
+      },
+      "efficiency": {
+        "latency_ms": 4.2490625,
+        "retrieval_rounds": 1.3125,
+        "retrieval_calls": 1.5,
+        "evidence_tokens": 154.46875,
+        "prompt_tokens": 0.0,
+        "completion_tokens": 0.0,
+        "cost": 0.0
+      },
+      "by_scenario": {
+        "clean": 1.0,
+        "conflicting": 1.0,
+        "incomplete": 1.0,
+        "mixed_formats": 1.0,
+        "multi_hop": 1.0,
+        "noisy": 1.0,
+        "outdated": 1.0,
+        "restricted": 1.0
+      }
+    }
+  }
+}

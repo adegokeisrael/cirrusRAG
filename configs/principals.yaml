@@ -1,0 +1,30 @@
+# Demo principals for local use and the benchmark. DO NOT use these keys in
+# production. In production prefer `auth_mode: trusted_headers` behind your
+# identity provider, or store only `api_key_sha256` hashes here
+# (python -c "import hashlib;print(hashlib.sha256(b'KEY').hexdigest())").
+
+principals:
+  alex:
+    display_name: Alex (engineer)
+    tenant_id: acme
+    groups: [all_staff, engineering]
+    clearance: internal
+    api_key: demo-alex-key
+  dana:
+    display_name: Dana (chief financial officer)
+    tenant_id: acme
+    groups: [all_staff, finance, management]
+    clearance: confidential
+    api_key: demo-dana-key
+  sam:
+    display_name: Sam (HR partner)
+    tenant_id: acme
+    groups: [all_staff, hr]
+    clearance: confidential
+    api_key: demo-sam-key
+  admin:
+    display_name: Knowledge admin
+    tenant_id: acme
+    groups: [all_staff, cirrus_admin]
+    clearance: internal
+    api_key: demo-admin-key

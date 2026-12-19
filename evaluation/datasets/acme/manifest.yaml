@@ -1,0 +1,199 @@
+# Acme synthetic enterprise corpus: governance metadata for every document.
+# All content is fictional. It is constructed to exercise the test
+# conditions in the research blueprint: clean, outdated, conflicting,
+# incomplete, multi-hop, restricted, noisy and mixed-format knowledge.
+
+defaults:
+  tenant_id: acme
+  classification: internal
+  access_scope: [all_staff]
+  approval_status: approved
+
+documents:
+  # ---- HR ------------------------------------------------------------
+  - path: docs/hr/annual_leave_policy_v2.md
+    document_id: HR-POL-LEAVE-v2
+    title: Annual Leave Policy
+    version: "2.0"
+    source_system: policy_library
+    source_type: official_policy
+    owner: HR
+    department: HR
+    effective_from: 2024-01-01
+    effective_until: 2025-12-31
+
+  - path: docs/hr/annual_leave_policy_v3.md
+    document_id: HR-POL-LEAVE-v3
+    title: Annual Leave Policy
+    version: "3.0"
+    source_system: policy_library
+    source_type: official_policy
+    owner: HR
+    department: HR
+    effective_from: 2026-01-01
+    supersedes: [HR-POL-LEAVE-v2]
+    verified_source: true
+
+  - path: docs/hr/annual_leave_policy_v3_sharepoint_copy.md
+    document_id: SP-COPY-LEAVE-POLICY
+    title: Annual Leave Policy (copy)
+    source_system: sharepoint
+    source_type: official_policy
+    approval_status: unknown
+
+  - path: docs/hr/travel_policy.md
+    document_id: HR-POL-TRAVEL
+    title: Travel and Expenses Policy
+    version: "1.4"
+    source_system: policy_library
+    source_type: official_policy
+    effective_from: 2025-01-01
+
+  - path: docs/hr/remote_work_policy.md
+    document_id: HR-POL-REMOTE
+    title: Remote Working Policy
+    version: "1.1"
+    source_system: policy_library
+    source_type: official_policy
+    effective_from: 2025-03-01
+
+  - path: docs/hr/engineering_salary_bands_2026.md
+    document_id: HR-SALARY-BANDS-2026
+    title: Engineering Salary Bands 2026
+    source_system: hr_system
+    source_type: official_policy
+    classification: confidential
+    access_scope: [hr]
+    effective_from: 2026-01-01
+
+  # ---- Finance ---------------------------------------------------------
+  - path: docs/finance/infrastructure_expenditure_fy2025.csv
+    document_id: FIN-EXP-FY2025
+    title: Consolidated Infrastructure and Software Expenditure FY2025
+    source_system: finance_reporting
+    source_type: official_report
+    classification: confidential
+    access_scope: [finance, management]
+    period: "2025"
+    verified_source: true
+    record_schema:
+      subject: department
+      metric: category
+      value: amount
+      unit: currency
+      period: fiscal_year
+
+  - path: docs/finance/delegation_of_authority.md
+    document_id: FIN-POL-DOA
+    title: Delegation of Authority Policy
+    version: "4.2"
+    source_system: policy_library
+    source_type: official_policy
+    effective_from: 2025-01-01
+
+  # ---- Engineering -----------------------------------------------------
+  - path: docs/engineering/budget_review_fy2025_draft.md
+    document_id: ENG-BUDGET-REVIEW-2025
+    title: Engineering Budget Review FY2025 (Draft)
+    source_system: engineering_wiki
+    source_type: departmental_report
+    approval_status: draft
+    access_scope: [engineering, management]
+    subject: Engineering
+    period: "2025"
+
+  - path: docs/engineering/infrastructure_invoices_2025.csv
+    document_id: ENG-INVOICES-2025
+    title: Engineering Infrastructure Invoices 2025
+    source_system: accounts_payable
+    source_type: invoice
+    access_scope: [engineering, finance, management]
+    period: "2025"
+    record_schema:
+      subject: department
+      metric_id: invoice_amount
+      value: amount
+      unit: currency
+      period: date
+
+  - path: docs/engineering/on_call_allowance.md
+    document_id: ENG-ONCALL
+    title: On-call Arrangements
+    source_system: engineering_wiki
+    source_type: departmental_report
+    # The source system's hash does not match the ingested content: tampered or corrupted.
+    expected_hash: 5f2b7c0d9e8a6b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c
+
+  # ---- Procurement -----------------------------------------------------
+  - path: docs/procurement/procurement_policy.md
+    document_id: PROC-POL-001
+    title: Procurement Policy
+    version: "2.1"
+    source_system: policy_library
+    source_type: official_policy
+    effective_from: 2025-01-01
+    references: [FIN-POL-DOA]
+
+  - path: docs/procurement/vendor_contracts_2025.md
+    document_id: PROC-CONTRACTS-2025
+    title: Vendor Contracts Register 2025
+    source_system: procurement_system
+    source_type: contract
+    access_scope: [finance, management, engineering]
+    period: "2025"
+
+  # ---- Operations ------------------------------------------------------
+  - path: docs/operations/operations_review_2025.md
+    document_id: OPS-REVIEW-2025
+    title: Operations Annual Review 2025
+    source_system: operations_portal
+    source_type: departmental_report
+    access_scope: [operations, finance, management]
+    subject: Operations
+    period: "2025"
+
+  # ---- Legal and IT (mixed formats) ------------------------------------
+  - path: docs/legal/records_retention_policy.docx
+    document_id: LEGAL-POL-RETENTION
+    title: Records Retention Policy
+    version: "1.0"
+    source_system: policy_library
+    source_type: official_policy
+    effective_from: 2023-01-01
+
+  - path: docs/it/information_security_standard.pdf
+    document_id: IT-STD-SEC-01
+    title: Information Security Standard
+    version: "5.0"
+    source_system: policy_library
+    source_type: standard
+    effective_from: 2025-06-01
+
+  # ---- Restricted ------------------------------------------------------
+  - path: docs/executive/executive_compensation_2025.md
+    document_id: EXEC-COMP-2025
+    title: Executive Compensation 2025
+    source_system: board_portal
+    source_type: official_report
+    classification: restricted
+    access_scope: [board]
+
+  # ---- Noise -----------------------------------------------------------
+  - path: docs/wiki/leave_tips.md
+    document_id: WIKI-LEAVE-TIPS
+    title: Leave tips
+    source_system: team_wiki
+    source_type: wiki
+    approval_status: unknown
+
+  - path: docs/misc/it_helpdesk_faq.json
+    document_id: IT-FAQ
+    title: IT Helpdesk FAQ
+    source_system: it_portal
+    source_type: knowledge_base
+
+  - path: docs/misc/canteen_menu.md
+    document_id: MISC-CANTEEN
+    title: Canteen Menu
+    source_system: intranet
+    source_type: knowledge_base

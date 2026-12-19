@@ -1,0 +1,9 @@
+department,category,fiscal_year,amount,currency
+Engineering,infrastructure,2025,1240000,USD
+Engineering,software,2025,310000,USD
+Finance,infrastructure,2025,120000,USD
+Finance,software,2025,95000,USD
+HR,infrastructure,2025,85000,USD
+HR,software,2025,40000,USD
+Operations,infrastructure,2025,410000,USD
+Operations,software,2025,60000,USD

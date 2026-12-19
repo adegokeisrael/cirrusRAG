@@ -1,0 +1,11 @@
+name: acme-pilot
+version: "0.1"
+description: >
+  Pilot benchmark over a fictional organisation ("Acme"). 32 hand-annotated
+  queries across eight test conditions. It is a smoke-scale benchmark for
+  development and regression testing, not evidence for research claims: the
+  blueprint targets 1,000 to 2,000 annotated queries with inter-annotator
+  agreement.
+manifest: manifest.yaml
+queries: queries.jsonl
+as_of: 2026-06-30

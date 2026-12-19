@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRRUS-RAG</title>
+<style>
+  :root { --bg:#0f1419; --panel:#171d24; --line:#26303b; --text:#e6e9ec; --muted:#8b97a3; --accent:#6cb6ff;
+          --ok:#3fb950; --warn:#d29922; --bad:#f85149; --clar:#a371f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.04em; }
+  header span { color:var(--muted); font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:24px 28px 60px; display:grid; grid-template-columns:1fr; gap:18px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  label { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); display:block; margin-bottom:6px; }
+  input, select, textarea { width:100%; background:#0c1116; border:1px solid var(--line); color:var(--text); border-radius:7px; padding:10px 12px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  .row { display:grid; grid-template-columns:220px 1fr 160px; gap:12px; align-items:end; }
+  button { background:var(--accent); color:#071018; border:0; border-radius:7px; padding:10px 16px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { background:transparent; color:var(--muted); border:1px solid var(--line); font-weight:500; padding:6px 10px; font-size:13px; }
+  .chip:hover { color:var(--text); border-color:var(--accent); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.05em; }
+  .ANSWER { background:rgba(63,185,80,.15); color:var(--ok); } .partial { background:rgba(210,153,34,.15); color:var(--warn); }
+  .ABSTAIN { background:rgba(248,81,73,.15); color:var(--bad); } .CLARIFY { background:rgba(163,113,247,.15); color:var(--clar); }
+  .answer { font-size:17px; margin:14px 0 6px; }
+  .claim { margin:6px 0; } .claim sup { color:var(--accent); font-size:11px; margin-left:3px; }
+  .unsupported { text-decoration: underline wavy var(--bad); }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:18px 0 8px; }
+  ul { margin:0; padding-left:20px; } li { margin:4px 0; }
+  .cite { border-left:3px solid var(--line); padding:6px 12px; margin:8px 0; font-size:14px; }
+  .cite b { color:var(--accent); } .meta { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  code { background:#0c1116; padding:1px 6px; border-radius:4px; font-size:12px; }
+  .err { color:var(--bad); }
+  @media (max-width:760px){ .row,.grid2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CIRRUS-RAG</h1>
+  <span>Conflict-aware, integrity- and recency-sensitive retrieval with uncertainty-aware synthesis</span>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <div>
+        <label for="key">Identity (API key)</label>
+        <select id="keysel">
+          <option value="demo-alex-key">Alex, engineer</option>
+          <option value="demo-dana-key">Dana, CFO</option>
+          <option value="demo-sam-key">Sam, HR partner</option>
+          <option value="">Custom key…</option>
+        </select>
+        <input id="key" placeholder="X-API-Key" style="margin-top:8px;display:none">
+      </div>
+      <div>
+        <label for="q">Question</label>
+        <textarea id="q">How much did the company spend on infrastructure across all departments in 2025?</textarea>
+      </div>
+      <div>
+        <label for="asof">As of (optional)</label>
+        <input id="asof" type="date" style="margin-bottom:10px">
+        <button id="go" style="width:100%">Ask</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <section class="panel" id="out" hidden></section>
+</main>
+<script>
+const samples = [
+  ["dana","How much did the company spend on infrastructure across all departments in 2025?"],
+  ["dana","What was Engineering's infrastructure spend in 2025?"],
+  ["alex","What was Engineering's infrastructure spend in 2025?"],
+  ["alex","How many days of annual leave do employees get?"],
+  ["alex","What was the annual leave entitlement as of 2024?"],
+  ["alex","How much is the daily travel allowance?"],
+  ["alex","What is the procurement threshold and who must approve purchases above it?"],
+  ["alex","What is the salary band for a senior engineer?"],
+  ["alex","What is the on-call allowance for engineers?"],
+];
+const keys = {alex:"demo-alex-key", dana:"demo-dana-key", sam:"demo-sam-key"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function store(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+
+$("keysel").onchange = () => { $("key").style.display = $("keysel").value ? "none" : "block"; };
+const saved = load("cirrus_key"); if (saved && !Object.values(keys).includes(saved)) { $("keysel").value=""; $("key").style.display="block"; $("key").value=saved; }
+for (const [who,q] of samples) {
+  const b = document.createElement("button"); b.className="chip"; b.textContent=`${who}: ${q}`;
+  b.onclick = () => { $("keysel").value = keys[who]; $("key").style.display="none"; $("q").value=q; ask(); };
+  $("chips").appendChild(b);
+}
+$("go").onclick = ask;
+
+async function ask(){
+  const key = $("keysel").value || $("key").value; store("cirrus_key", key);
+  const body = { question: $("q").value }; if ($("asof").value) body.as_of = $("asof").value;
+  $("go").disabled = true; const out = $("out"); out.hidden=false; out.innerHTML = "<p class='meta'>Working…</p>";
+  try {
+    const r = await fetch("/v1/query", {method:"POST", headers:{"Content-Type":"application/json","X-API-Key":key}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.statusText);
+    render(d);
+  } catch(e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  finally { $("go").disabled = false; }
+}
+
+function render(d){
+  const idx = {}; d.citations.forEach((c,i)=> idx[c.evidence_id]=i+1);
+  const badge = d.decision==="ANSWER" && d.answer_mode==="partial" ? `<span class="badge partial">PARTIAL ANSWER</span>` : `<span class="badge ${d.decision}">${d.decision}</span>`;
+  const claims = d.claims.length ? d.claims.map(c => `<div class="claim ${c.supported===false?'unsupported':''}">${esc(c.text)}${c.evidence_ids.map(e=>idx[e]?`<sup>[${idx[e]}]</sup>`:"").join("")}</div>`).join("") : `<div class="claim">${esc(d.answer)}</div>`;
+  const list = (title, arr) => arr && arr.length ? `<h3>${title}</h3><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const cites = d.citations.map((c,i)=>`<div class="cite"><b>[${i+1}]</b> ${esc(c.title)}${c.version?` v${esc(c.version)}`:""} <span class="meta">${esc(c.document_id)} · ${esc(c.source_system)}${c.effective_from?` · effective ${esc(c.effective_from)}`:""}${c.page?` · p.${c.page}`:""}</span><div>${esc(c.snippet)}</div></div>`).join("");
+  const trace = d.decision_trace.map(t=>`<li>Round ${t.round+1}: <b>${t.action}</b> · coverage ${(t.coverage*100).toFixed(0)}% · ${t.reason_codes.map(esc).join(", ")}${t.next_queries&&t.next_queries.length?`<br><span class="meta">next: ${t.next_queries.map(esc).join(" | ")}</span>`:""}</li>`).join("");
+  $("out").innerHTML = `
+    ${badge} <span class="meta">coverage ${(d.coverage*100).toFixed(0)}% · ${d.usage.retrieval_rounds} round(s) · ${d.usage.latency_ms.toFixed(0)} ms · ${esc(d.query_id)}</span>
+    <div class="answer">${claims}</div>
+    ${list("Disclosures", d.disclosures)}
+    ${d.clarification_options && d.clarification_options.length ? list("Options", d.clarification_options) : ""}
+    <div class="grid2">
+      <div>${cites ? `<h3>Evidence</h3>${cites}` : ""}</div>
+      <div><h3>Decision trace</h3><ul>${trace}</ul>
+        <h3>Verification</h3><p class="meta">${d.verification.checked ? `${d.verification.supported_claims} supported, ${d.verification.unsupported_claims} unsupported` : "not run"}</p>
+        <h3>Reason codes</h3><p>${d.reason_codes.map(r=>`<code>${esc(r)}</code>`).join(" ")}</p></div>
+    </div>`;
+}
+</script>
+</body>
+</html>

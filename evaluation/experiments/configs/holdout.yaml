@@ -1,0 +1,4 @@
+# Held-out split: run once, do not tune against it.
+run_name: acme_holdout
+dataset: evaluation/datasets/acme/dataset_holdout.yaml
+systems: [naive_vector, hybrid, hybrid_rerank, graph_rag, iterative_rag, cirrus_no_sufficiency, cirrus_full]

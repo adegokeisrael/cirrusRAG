@@ -1,0 +1,9 @@
+name: acme-holdout
+version: "0.1"
+description: >
+  15 queries written after the system was developed against the development
+  set, and evaluated once without further tuning. Same corpus, new phrasings
+  and new questions. Results on this split are the more honest signal.
+manifest: manifest.yaml
+queries: queries_holdout.jsonl
+as_of: 2026-06-30

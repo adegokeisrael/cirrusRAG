@@ -1,0 +1,44 @@
+# Example production configuration. Copy, adapt and point CIRRUS_CONFIG at it.
+# Secrets come from the environment; never commit them.
+extends: default.yaml
+
+storage:
+  backend: sql
+  sql_url: ${CIRRUS_SQL_URL:-postgresql+psycopg://cirrus:cirrus@postgres:5432/cirrus}
+
+indexes:
+  vector: qdrant
+  lexical: opensearch
+  qdrant:
+    url: ${QDRANT_URL:-http://qdrant:6333}
+    api_key: ${QDRANT_API_KEY:-}
+    collection: cirrus_chunks
+  opensearch:
+    hosts: ["${OPENSEARCH_URL:-http://opensearch:9200}"]
+    index: cirrus_chunks
+    username: ${OPENSEARCH_USER:-}
+    password: ${OPENSEARCH_PASSWORD:-}
+    verify_certs: false
+
+embeddings:
+  provider: sentence_transformers
+  model: BAAI/bge-m3
+
+reranker:
+  provider: cross_encoder
+  model: BAAI/bge-reranker-v2-m3
+
+llm:
+  provider: ${CIRRUS_LLM_PROVIDER:-ollama}
+  model: ${CIRRUS_LLM_MODEL:-qwen2.5:7b-instruct}
+  base_url: ${CIRRUS_LLM_BASE_URL:-http://ollama:11434/v1}
+  api_key: ${CIRRUS_LLM_API_KEY:-}
+  cost_per_1k_prompt: 0.0
+  cost_per_1k_completion: 0.0
+
+security:
+  auth_mode: trusted_headers
+  trusted_header_secret: ${CIRRUS_GATEWAY_SECRET}
+
+observability:
+  otel: true

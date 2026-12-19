@@ -1,0 +1,24 @@
+# Full local stack (docker compose --profile full): Qdrant + OpenSearch +
+# PostgreSQL + Ollama, with demo API keys. Hashing embeddings keep the image
+# small; switch to sentence_transformers (build with EXTRAS including
+# "embeddings") for semantic retrieval.
+extends: production.example.yaml
+
+embeddings:
+  provider: hashing
+  dim: 768
+
+reranker:
+  provider: lexical
+
+llm:
+  provider: ${CIRRUS_LLM_PROVIDER:-extractive}
+  model: ${CIRRUS_LLM_MODEL:-qwen2.5:7b-instruct}
+  base_url: ${CIRRUS_LLM_BASE_URL:-http://ollama:11434/v1}
+
+security:
+  auth_mode: api_key
+  trusted_header_secret: ""
+
+observability:
+  otel: false

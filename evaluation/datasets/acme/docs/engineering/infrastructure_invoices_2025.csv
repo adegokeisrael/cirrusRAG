@@ -1,0 +1,5 @@
+invoice_id,vendor,department,date,amount,currency,description
+INV-1001,CloudCo,Engineering,2025-03-31,225000,USD,Cloud hosting Q1
+INV-1002,CloudCo,Engineering,2025-06-30,225000,USD,Cloud hosting Q2
+INV-1003,NetSecure,Engineering,2025-07-15,60000,USD,Firewall support
+INV-1004,CloudCo,Engineering,2025-09-30,225000,USD,Cloud hosting Q3

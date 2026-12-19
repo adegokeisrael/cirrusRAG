@@ -1,0 +1,43 @@
+# Source authority and precedence rules.
+# Authority = source_type score x approval_status multiplier (+ bonuses).
+# These numbers are illustrative starting points; agree them with your
+# governance owners and validate them against expert-annotated cases.
+
+default_authority: 0.5
+
+source_types:
+  official_policy: 0.95
+  official_report: 0.9
+  standard: 0.9
+  contract: 0.85
+  invoice: 0.8
+  ledger: 0.85
+  departmental_report: 0.7
+  minutes: 0.6
+  knowledge_base: 0.55
+  wiki: 0.35
+  email: 0.3
+  chat: 0.25
+  unknown: 0.5
+
+approval_status:
+  approved: 1.0
+  published: 1.0
+  reviewed: 0.85
+  draft: 0.6
+  unknown: 0.75
+  rejected: 0.1
+
+verified_source_bonus: 0.05
+
+# Domain-specific precedence. A rule applies when the query involves one of
+# the metric kinds (or always, if metric_kinds is omitted).
+precedence_rules:
+  - name: finance-system-of-record
+    metric_kinds: [financial]
+    source_systems: [finance_reporting]
+    boost: 0.05
+  - name: policies-from-policy-library
+    metric_kinds: [policy]
+    source_systems: [policy_library]
+    boost: 0.03

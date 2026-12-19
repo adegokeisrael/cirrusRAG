@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CIRRUS-RAG: Conflict-aware, Integrity- and Recency-sensitive Retrieval with Uncertainty-aware Synthesis"
+type: software
+version: 0.1.0
+date-released: 2026-12-19
+license: Apache-2.0
+authors:
+  - name: "CIRRUS-RAG contributors"
