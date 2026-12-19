@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1020"/><stop offset="1" stop-color="#121a35"/></linearGradient></defs>
+<rect width="1280" height="280" rx="22" fill="url(#bg)"/>
+<text x="40" y="46" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.2">THE SUFFICIENCY CONTROLLER CHOOSES ONE OF FOUR ACTIONS AFTER EVERY RETRIEVAL ROUND</text>
+<g transform="translate(40,66)"><rect width="290" height="186" rx="14" fill="#0d1424" stroke="#22c55e" stroke-opacity="0.55"/>
+<rect x="16" width="258" height="3" rx="1.5" fill="#22c55e"/>
+<g transform="translate(38,44)"><circle r="20" fill="#22c55e" fill-opacity="0.15" stroke="#22c55e" stroke-opacity="0.7"/><path d="M-9 0 L-3 6 L9 -7" fill="none" stroke="#86efac" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="70" y="50" font-size="16" font-weight="800" letter-spacing="0.8" fill="#86efac">ANSWER</text>
+<text x="18" y="92" font-size="13" fill="#cbd5e1">Every required element is supported by</text>
+<text x="18" y="111" font-size="13" fill="#cbd5e1">authorised, current, authoritative evidence.</text>
+<text x="18" y="130" font-size="13" fill="#cbd5e1">Partial answers name their gaps.</text>
+<rect x="18" y="146" width="254" height="26" rx="7" fill="#111a2e"/><text x="30" y="163" font-size="12" fill="#94a3b8" font-style="italic">‘25 days a year, per policy v3.0’</text></g>
+<g transform="translate(350,66)"><rect width="290" height="186" rx="14" fill="#0d1424" stroke="#38bdf8" stroke-opacity="0.55"/>
+<rect x="16" width="258" height="3" rx="1.5" fill="#38bdf8"/>
+<g transform="translate(38,44)"><circle r="20" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.7"/><path d="M8 -4 A9 9 0 1 0 8 5" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/><path d="M4 -9 L9 -4 L3 -1" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="70" y="50" font-size="16" font-weight="800" letter-spacing="0.8" fill="#7dd3fc">RETRIEVE MORE</text>
+<text x="18" y="92" font-size="13" fill="#cbd5e1">Something is missing, weak or contested,</text>
+<text x="18" y="111" font-size="13" fill="#cbd5e1">and an untried targeted search could help.</text>
+<text x="18" y="130" font-size="13" fill="#cbd5e1">Bounded by a retrieval budget.</text>
+<rect x="18" y="146" width="254" height="26" rx="7" fill="#111a2e"/><text x="30" y="163" font-size="12" fill="#94a3b8" font-style="italic">next search: ‘Legal infrastructure 2025’</text></g>
+<g transform="translate(660,66)"><rect width="290" height="186" rx="14" fill="#0d1424" stroke="#a78bfa" stroke-opacity="0.55"/>
+<rect x="16" width="258" height="3" rx="1.5" fill="#a78bfa"/>
+<g transform="translate(38,44)"><circle r="20" fill="#a78bfa" fill-opacity="0.15" stroke="#a78bfa" stroke-opacity="0.7"/><path d="M-5 -5 a5.5 5.5 0 1 1 7 5.3 c-2 0.8 -2 2 -2 3.5" fill="none" stroke="#c4b5fd" stroke-width="3.2" stroke-linecap="round"/><circle cx="0" cy="10" r="2" fill="#c4b5fd"/></g>
+<text x="70" y="50" font-size="16" font-weight="800" letter-spacing="0.8" fill="#c4b5fd">CLARIFY</text>
+<text x="18" y="92" font-size="13" fill="#cbd5e1">The evidence differs by a case the</text>
+<text x="18" y="111" font-size="13" fill="#cbd5e1">question does not specify, or the</text>
+<text x="18" y="130" font-size="13" fill="#cbd5e1">question is underspecified.</text>
+<rect x="18" y="146" width="254" height="26" rx="7" fill="#111a2e"/><text x="30" y="163" font-size="12" fill="#94a3b8" font-style="italic">‘Domestic or international travel?’</text></g>
+<g transform="translate(970,66)"><rect width="290" height="186" rx="14" fill="#0d1424" stroke="#f87171" stroke-opacity="0.55"/>
+<rect x="16" width="258" height="3" rx="1.5" fill="#f87171"/>
+<g transform="translate(38,44)"><circle r="20" fill="#f87171" fill-opacity="0.15" stroke="#f87171" stroke-opacity="0.7"/><circle r="9" fill="none" stroke="#fca5a5" stroke-width="3"/><path d="M-6 6 L6 -6" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/></g>
+<text x="70" y="50" font-size="16" font-weight="800" letter-spacing="0.8" fill="#fca5a5">ABSTAIN</text>
+<text x="18" y="92" font-size="13" fill="#cbd5e1">Evidence is missing, failed integrity</text>
+<text x="18" y="111" font-size="13" fill="#cbd5e1">checks, or is too uncertain. Never</text>
+<text x="18" y="130" font-size="13" fill="#cbd5e1">hints that restricted documents exist.</text>
+<rect x="18" y="146" width="254" height="26" rx="7" fill="#111a2e"/><text x="30" y="163" font-size="12" fill="#94a3b8" font-style="italic">on-call allowance: hash mismatch</text></g>
+</svg>

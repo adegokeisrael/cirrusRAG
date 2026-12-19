@@ -1,197 +1,392 @@
-# CIRRUS-RAG
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="CIRRUS-RAG: evidence-intelligent retrieval for enterprise knowledge" width="100%">
+</p>
 
-**Conflict-aware, Integrity- and Recency-sensitive Retrieval with Uncertainty-aware Synthesis**
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-2ea44f?style=flat-square">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/deploy-Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="Lint: ruff" src="https://img.shields.io/badge/lint-ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black">
+  <img alt="Status: research prototype" src="https://img.shields.io/badge/status-research%20prototype-a78bfa?style=flat-square">
+</p>
 
-An evidence-intelligent retrieval-augmented generation (RAG) system for enterprise knowledge. Most RAG pipelines retrieve the most similar text and hand it to a model. CIRRUS-RAG treats every retrieved passage as *evidence* and asks whether it is authorised, authoritative, current, intact, consistent with other sources and sufficient for the question, before deciding to **answer**, **retrieve more**, **ask for clarification** or **abstain**.
+<p align="center">
+  <a href="#-quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
+  <a href="#-how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
+  <a href="#-bring-your-own-knowledge"><b>Your own data</b></a> &nbsp;·&nbsp;
+  <a href="#-benchmark"><b>Benchmark</b></a> &nbsp;·&nbsp;
+  <a href="#-documentation"><b>Docs</b></a>
+</p>
 
-```text
-dana (CFO): How much did the company spend on infrastructure across all departments in 2025?
+<br>
 
-[PARTIAL ANSWER]  coverage 80%  rounds 3
+Most RAG pipelines retrieve the most *similar* text and hand it to a model. In a real organisation that text may be **outdated**, **contradicted** by a more authoritative source, **incomplete**, **tampered with**, laced with **prompt injection**, or simply **not something this user is allowed to see**.
 
-Engineering infrastructure spend in 2025: USD 1,240,000. Finance ...: USD 120,000.
-HR ...: USD 85,000. Operations ...: USD 410,000.
-Partial total of infrastructure spend in 2025 for the 4 of 5 required items with
-authorised evidence (Engineering, Finance, HR, Operations): USD 1,855,000.
-This is not a verified complete total.
+**CIRRUS-RAG treats every retrieved passage as evidence.** It asks whether the evidence is authorised, authoritative, current, intact, consistent and sufficient, and only then decides to **answer**, **retrieve more**, **ask for clarification** or **abstain**. Every answer is cited, verified claim by claim, and logged for audit.
 
-Disclosures:
-  - Coverage gap: no usable authorised evidence was found for Legal infrastructure spend in 2025.
-  - Conflicting figures were found. Used USD 1,240,000 (Consolidated Infrastructure and
-    Software Expenditure FY2025); set aside USD 1,310,000 (Engineering Budget Review
-    FY2025 (Draft)) [AUTHORITY_PRECEDENCE].
-Decision path: RETRIEVE_MORE -> RETRIEVE_MORE -> ANSWER(QUALIFIED_ANSWER)
-```
+<br>
 
-A conventional pipeline over the same corpus returns a confident, unqualified total.
+<p align="center">
+  <img src="docs/assets/comparison.svg" alt="The same question answered by a conventional RAG pipeline and by CIRRUS-RAG" width="100%">
+</p>
 
-> **Status.** This is a research prototype and a working reference implementation (v0.1). The component ideas (hybrid retrieval, provenance, temporal reasoning, conflict detection, adaptive retrieval and abstention) all have precedents in prior work. Any novelty claim has to be established through a literature review and controlled experiments; see [docs/research/novelty-and-literature.md](docs/research/novelty-and-literature.md).
+<sub>Real output from the bundled demo corpus. The conventional pipeline is a configuration of the same system with the evidence layer switched off, so both share the index and the answer composer.</sub>
 
----
+> [!IMPORTANT]
+> **Research prototype, v0.1.** The ingredients (hybrid retrieval, provenance, temporal reasoning, conflict detection, adaptive retrieval, abstention) all have precedents. The candidate contribution is their integration into one evidence-state control mechanism, and that still has to be demonstrated at scale. See [the research notes](docs/research/novelty-and-literature.md).
 
-## What you get
+<br>
 
-| Area | In this repository |
-|---|---|
-| Ingestion | Parsers for Markdown, text, HTML, CSV/TSV, JSON/JSONL, XLSX, DOCX and PDF; structure-aware chunking with page and section references; integrity checks (content hashes against the source system); a connector interface plus a filesystem connector with YAML sidecars; manifest-driven bulk ingestion |
-| Indexing | In-memory vector and BM25 indexes (zero setup), Qdrant and OpenSearch adapters, local JSON or SQL (PostgreSQL/SQLite) metadata store, a document relationship graph |
-| Retrieval | Hybrid vector and lexical search with reciprocal rank fusion, reranking (lexical or BGE cross-encoder), graph expansion, permission pre-filtering inside every index |
-| Evidence intelligence | Authority from governance rules, temporal validity (effective dates, supersession, as-of queries), integrity, relevance, consistency, prompt-injection quarantine, de-duplication |
-| Conflicts | Claim extraction into `(subject, metric, value, unit, period, scope)`, conflict detection with scope normalisation, ordered resolution rules (temporal validity, exclusion, authority precedence), explicit unresolved state |
-| Sufficiency | Slot-based coverage `Coverage(q)`, scope-ambiguity detection, a transparent ANSWER / RETRIEVE_MORE / CLARIFY / ABSTAIN policy with reason codes and a retrieval budget |
-| Generation | Deterministic evidence-constrained composer (no LLM needed) or any LLM (OpenAI-compatible, Anthropic, Ollama, vLLM); arithmetic done in code; deterministic disclosures |
-| Verification | Claim-level citation, number and lexical-support checks, with fallback to the deterministic answer |
-| Security | Deny-by-default ACLs, tenant isolation, classification clearance, three-layer enforcement, API keys or identity-gateway headers, admin-only ingestion |
-| Observability | Per-stage spans (optional OpenTelemetry), JSONL audit log of every decision without storing query text by default |
-| Evaluation | Baselines (naive vector, hybrid, hybrid + rerank, graph-assisted, iterative) and ablations as configurations of one pipeline; metrics for retrieval, answers, grounding, ECA, EDA, conflicts, temporal accuracy, leakage, efficiency and selective risk; a synthetic benchmark with development and held-out splits |
-| Delivery | FastAPI service with a demo UI, CLI, Dockerfile, Docker Compose stack, CI workflow, 64 tests |
+## ✨ Highlights
 
-## Quick start
+<table>
+<tr>
+<td width="33%" valign="top">
 
-Requires Python 3.10+.
+### 🔐 Permission first
+Deny-by-default ACLs, tenant isolation and clearance levels, enforced **inside every index**, rechecked on evidence and again on every citation. Never a soft score.
+
+</td>
+<td width="33%" valign="top">
+
+### 🕰️ Knows what is current
+Effective dates, supersession and as-of questions. *‘What was the leave entitlement as of 2024?’* cites the 2024 policy, not today's.
+
+</td>
+<td width="33%" valign="top">
+
+### ⚖️ Resolves conflicts openly
+Claims are normalised to *(subject, metric, value, unit, period, scope)*, compared, and resolved by explicit rules. Unresolved disagreement is shown, never hidden.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧩 Notices what is missing
+Questions are decomposed into required elements. A company-wide total with one department missing becomes a clearly labelled **partial** answer.
+
+</td>
+<td valign="top">
+
+### 🛡️ Distrusts its sources
+Prompt-injected pages are quarantined, tampered files fail integrity checks, duplicates are collapsed, and drafts carry less weight than approved records.
+
+</td>
+<td valign="top">
+
+### 🧾 Auditable by design
+Claim-level citations and verification, reason codes for every decision, a full decision trace and a JSONL audit log that stores no query text by default.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🔌 Bring your own stack
+Qdrant, OpenSearch, PostgreSQL, BGE models, and any OpenAI-compatible, Anthropic or Ollama model. Or none: the default runs with **zero external services**.
+
+</td>
+<td valign="top">
+
+### 📊 Measured, not asserted
+Five baselines and seven ablations from one pipeline, with metrics for retrieval, answers, grounding, decisions (EDA), completeness (ECA), conflicts, time, leakage and cost.
+
+</td>
+<td valign="top">
+
+### 🚢 Ready to fork
+FastAPI service with a demo UI, CLI, Docker Compose stack, CI workflow, 64 tests and guides for adapting it to your organisation.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## 🚀 Quick start
 
 ```bash
-git clone https://github.com/<your-org>/cirrus-rag.git
-cd cirrus-rag
-pip install -e ".[dev]"          # or: pip install -e ".[parsers]" for a lighter install
+git clone https://github.com/<your-org>/cirrus-rag.git && cd cirrus-rag
+pip install -e ".[dev]"
 
-cirrus demo                       # loads the Acme demo corpus and walks through five scenarios
+cirrus demo          # loads a fictional company and walks through five scenarios
 ```
 
-Ask your own questions as one of the demo users (`alex` engineer, `dana` CFO, `sam` HR):
+Ask your own questions as one of the demo users, **alex** (engineer), **dana** (CFO) or **sam** (HR):
 
 ```bash
-cirrus query "How many days of annual leave do employees get?" --user alex
-cirrus query "What was the annual leave entitlement as of 2024?" --user alex
-cirrus query "How much is the daily travel allowance?" --user alex
+cirrus query "How many days of annual leave do employees get?"      --user alex
+cirrus query "What was the annual leave entitlement as of 2024?"    --user alex
+cirrus query "How much is the daily travel allowance?"              --user alex   # asks you to clarify
+cirrus query "What is the salary band for a senior engineer?"       --user alex   # restricted: abstains
 ```
 
-Start the API and the demo UI at <http://127.0.0.1:8000>:
+Open the API and demo UI at **http://127.0.0.1:8000**:
 
 ```bash
 cirrus serve
-curl -s localhost:8000/v1/query -H "X-API-Key: demo-dana-key" -H "Content-Type: application/json" \
-     -d '{"question": "What was Engineering'\''s infrastructure spend in 2025?"}' | python -m json.tool
 ```
 
-Run the benchmark (baselines, ablations and the full system):
+<details>
+<summary><b>🐳 Run with Docker</b></summary>
+<br>
 
 ```bash
-make eval        # development split -> evaluation/reports/acme_pilot_main/report.md
-make holdout     # held-out split    -> evaluation/reports/acme_holdout/report.md
-```
-
-### Docker
-
-```bash
-docker compose up --build                                   # API with in-memory indexes
+# API with in-memory indexes
+docker compose up --build
 docker compose exec api cirrus ingest evaluation/datasets/acme/manifest.yaml
 
 # Full stack: Qdrant + OpenSearch + PostgreSQL + Ollama
 CIRRUS_CONFIG=configs/docker-full.yaml docker compose --profile full up --build
 ```
 
-## How it works
+</details>
 
-```mermaid
-flowchart TD
-    Q["Question + principal"] --> U["Query understanding<br/>intent, entities, metrics, time, slots G(q)"]
-    U --> P["Adaptive retrieval controller<br/>strategies and budget"]
-    P --> R["Multi-index retrieval<br/>vector, BM25, graph, permission pre-filter"]
-    R --> E["Evidence intelligence<br/>authority, temporal validity, integrity,<br/>relevance, injection, duplicates, claims, conflicts"]
-    E --> S{"Sufficiency controller"}
-    S -- RETRIEVE_MORE --> R
-    S -- CLARIFY --> C["Clarifying question"]
-    S -- ABSTAIN --> A["Explained abstention"]
-    S -- ANSWER --> G["Evidence-constrained generation"]
-    G --> V["Claim verification"]
-    V --> O["Auditable response<br/>citations, disclosures, coverage, reason codes"]
-    O --> L[("Audit log")]
+<details>
+<summary><b>📡 Call the API</b></summary>
+<br>
+
+```bash
+curl -s localhost:8000/v1/query \
+  -H "X-API-Key: demo-dana-key" -H "Content-Type: application/json" \
+  -d '{"question": "What was Engineering'\''s infrastructure spend in 2025?"}'
 ```
 
-Every evidence item gets a profile `X(e, q, u) = (A, T, I, C, P, R)`. Permission `P` is a hard gate, never a score. For authorised evidence the provisional suitability score is `S = w1·A + w2·T + w3·I + w4·C + w5·K`; the weights live in configuration and must be calibrated on annotated data. Details are in [docs/evidence-model.md](docs/evidence-model.md).
+```jsonc
+{
+  "decision": "ANSWER",
+  "answer_mode": "complete",
+  "answer": "The Engineering infrastructure spend in 2025 was USD 1,240,000.",
+  "disclosures": ["Conflicting figures were found. Used USD 1,240,000 (...); set aside USD 1,310,000 (...) [AUTHORITY_PRECEDENCE]."],
+  "coverage": 1.0,
+  "citations": [ ... ],
+  "decision_trace": [ ... ],
+  "verification": { "passed": true }
+}
+```
 
-## Using it with your own knowledge
+Full reference in [docs/api.md](docs/api.md).
 
-1. **Describe your sources.** Each document needs governance metadata: `access_scope` (groups allowed to see it), `tenant_id`, `classification`, `source_type`, `approval_status`, and where relevant `version`, `effective_from`, `effective_until`, `supersedes`, `references` and `expected_hash`. Use a manifest ([example](evaluation/datasets/acme/manifest.yaml)), sidecar files, the API or a custom connector.
-2. **Map permissions from the source system.** This is the most important step. If source ACLs are not carried into `access_scope`, no downstream control can compensate.
-3. **Describe your domain** in [`configs/domain.yaml`](configs/domain.yaml): entities (for example departments), the metrics people ask about, and scope dimensions (for example grade, region, travel type).
-4. **Agree governance rules** in [`configs/governance.yaml`](configs/governance.yaml): authority by source type and approval status, plus precedence rules.
-5. **Connect identity.** Put CIRRUS-RAG behind your identity-aware gateway (`auth_mode: trusted_headers`) or issue hashed API keys.
-6. **Choose models and backends** in a configuration file such as [`configs/production.example.yaml`](configs/production.example.yaml).
-7. **Build a small annotated test set from real questions** and run the evaluation harness before going live.
+</details>
 
-The full guide is [docs/adapting.md](docs/adapting.md).
+<details>
+<summary><b>🐍 Use it from Python</b></summary>
+<br>
 
-## Benchmark results (pilot scale)
+```python
+from cirrus import CirrusPipeline, Principal, load_settings
 
-The repository ships a fictional enterprise corpus (20 documents in six formats) with 32 development queries and 15 held-out queries covering clean, outdated, conflicting, incomplete, multi-hop, restricted, noisy and mixed-format conditions. All systems share the same index, embedder and deterministic generator.
+pipe = CirrusPipeline(load_settings())
+pipe.ingestion.ingest_manifest("evaluation/datasets/acme/manifest.yaml")
 
-| System | Dev task success | Held-out task success (95% CI) | Held-out wrong-fact rate | Leakage |
-|---|---|---|---|---|
-| Naive vector RAG | 56% | 60% (33 to 87) | 20% | 0% |
-| Hybrid + rerank | 47% | 60% (33 to 87) | 27% | 0% |
-| Iterative RAG | 47% | 53% (27 to 80) | 27% | 0% |
-| CIRRUS-RAG (full) | 100% | 80% (60 to 100) | 0% | 0% |
+dana = Principal(user_id="dana", tenant_id="acme",
+                 groups=["all_staff", "finance", "management"], clearance="confidential")
 
-Please read these numbers with care:
+res = pipe.query("How much did the company spend on infrastructure across all departments in 2025?", dana)
+print(res.decision, res.answer_mode, f"{res.coverage:.0%}")
+print(res.answer)
+for d in res.disclosures:
+    print(" ·", d)
+```
 
-* The development split was written alongside the system, and the system was tuned on it, so 100% there shows the mechanisms work as designed on those cases and nothing more.
-* The held-out split was written afterwards and evaluated once without tuning. Its confidence intervals overlap, so the difference from the baselines is **not** statistically established at this size.
-* Baselines use a deterministic extractive answerer. With a real LLM they may hedge or abstain more often; rerun with `evaluation/experiments/configs/llm_example.yaml`.
-* The held-out failures are instructive and listed in [docs/limitations.md](docs/limitations.md), including one serious one (an implicit company-wide question answered with a single department's figure).
-* Leakage is 0% for every system because access control is enforced in the index for all of them by design.
+</details>
 
-The blueprint's target is 1,000 to 2,000 annotated queries with inter-annotator agreement. See [docs/evaluation.md](docs/evaluation.md).
+<br>
 
-## Repository layout
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    Q(["Question<br/>+ identity"]) --> U["Understand<br/>intent, entities, time,<br/>required elements"]
+    U --> P["Plan<br/>strategies, budget"]
+    P --> R["Retrieve<br/>vector · BM25 · graph<br/>permission pre-filter"]
+    R --> E["Assess evidence<br/>authority · time · integrity<br/>claims · conflicts"]
+    E --> S{"Sufficient?"}
+    S -- "retrieve more" --> R
+    S -- "clarify" --> C(["Clarifying<br/>question"])
+    S -- "abstain" --> X(["Explained<br/>abstention"])
+    S -- "answer" --> G["Generate<br/>evidence-constrained"]
+    G --> V["Verify<br/>claim by claim"]
+    V --> O(["Cited answer<br/>+ audit record"])
+
+    classDef step fill:#0f172a,stroke:#38bdf8,color:#e2e8f0
+    classDef gate fill:#1e1b4b,stroke:#a78bfa,color:#e2e8f0
+    classDef out fill:#052e16,stroke:#22c55e,color:#e2e8f0
+    class U,P,R,E,G,V step
+    class S gate
+    class Q,C,X,O out
+```
+
+### Every passage gets an evidence profile
+
+<p align="center">
+  <img src="docs/assets/evidence.svg" alt="Evidence profiles for four retrieved passages about annual leave" width="100%">
+</p>
+
+Permission is a hard gate. For authorised evidence a provisional suitability score combines the other dimensions,
+
+$$S(e, q) = w_1 A + w_2 T + w_3 I + w_4 C + w_5 K$$
+
+and hard rules (superseded, failed integrity, quarantined, duplicate) apply whatever the score. The weights are configuration and need calibrating on your own annotated data. Every formula and threshold is documented in [docs/evidence-model.md](docs/evidence-model.md).
+
+### Then the controller decides
+
+<p align="center">
+  <img src="docs/assets/decisions.svg" alt="The four actions: answer, retrieve more, clarify, abstain" width="100%">
+</p>
+
+Coverage is measured against the elements the question actually requires,
+
+$$\text{Coverage}(q) = \frac{\text{supported required elements}}{\text{total required elements}}$$
+
+so a high similarity score is never mistaken for a sufficient answer.
+
+<br>
+
+## 🏢 Bring your own knowledge
+
+| | Step | Where |
+|:-:|---|---|
+| **1** | **Describe each source** with governance metadata such as access scope, tenant, classification, source type, approval status, version, effective dates, supersession, references and integrity hash | [manifest example](evaluation/datasets/acme/manifest.yaml) · sidecar files · API · custom connector |
+| **2** | **Map permissions from the source system.** The most important step. If source ACLs don't reach `access_scope`, nothing downstream can fix it | [`SourceConnector`](cirrus/ingestion/connectors.py) |
+| **3** | **Describe your domain**, meaning the entities you aggregate over, the metrics people ask about and the scope dimensions that change a value | [`configs/domain.yaml`](configs/domain.yaml) |
+| **4** | **Agree governance rules** with source owners, covering which types and approval states are authoritative and which systems are systems of record | [`configs/governance.yaml`](configs/governance.yaml) |
+| **5** | **Connect identity** through your OIDC or SAML gateway, or hashed API keys | [`docs/security.md`](docs/security.md) |
+| **6** | **Choose models and backends** | [`configs/production.example.yaml`](configs/production.example.yaml) |
+| **7** | **Evaluate on real questions** before launch, with a held-out split | [`docs/evaluation.md`](docs/evaluation.md) |
+
+The full walkthrough, with a connector example and a production checklist, is in **[docs/adapting.md](docs/adapting.md)**.
+
+<details>
+<summary><b>🧱 Supported formats and backends</b></summary>
+<br>
+
+| Layer | Options |
+|---|---|
+| Formats | Markdown · text · HTML · CSV/TSV · JSON/JSONL · XLSX · DOCX · PDF |
+| Metadata store | Local JSON · PostgreSQL · SQLite |
+| Vector index | In-memory · Qdrant |
+| Lexical index | In-memory BM25 · OpenSearch / Elasticsearch-compatible |
+| Embeddings | Deterministic hashing (tests) · sentence-transformers (BGE-M3, E5) · OpenAI-compatible endpoint |
+| Reranker | None · lexical · BGE cross-encoder |
+| Generator | Deterministic extractive · OpenAI-compatible (OpenAI, vLLM, TGI, LM Studio, Together, Groq) · Anthropic · Ollama |
+| Identity | API keys (hashed) · identity-gateway headers |
+| Observability | Response usage and decision trace · JSONL audit log · OpenTelemetry |
+
+</details>
+
+<br>
+
+## 📊 Benchmark
+
+The repository ships **Acme**, a fictional company: 20 documents in five formats, deliberately seeded with superseded policies, an unversioned duplicate, a draft report that contradicts the ledger, a missing department, a tampered file, a prompt-injected wiki page and documents restricted to HR, finance and the board.
+
+<table>
+<tr>
+<th align="left">System</th>
+<th align="center">Development<br><sub>32 queries</sub></th>
+<th align="center">Held-out<br><sub>15 queries, run once</sub></th>
+<th align="center">Held-out 95% CI</th>
+<th align="center">Wrong facts<br><sub>held-out</sub></th>
+<th align="center">Leakage</th>
+</tr>
+<tr><td>Naive vector RAG</td><td align="center">56%</td><td align="center">60%</td><td align="center">33 to 87</td><td align="center">20%</td><td align="center">0%</td></tr>
+<tr><td>Hybrid + rerank</td><td align="center">47%</td><td align="center">60%</td><td align="center">33 to 87</td><td align="center">27%</td><td align="center">0%</td></tr>
+<tr><td>Iterative RAG</td><td align="center">47%</td><td align="center">53%</td><td align="center">27 to 80</td><td align="center">27%</td><td align="center">0%</td></tr>
+<tr><td><b>CIRRUS-RAG</b></td><td align="center"><b>100%</b></td><td align="center"><b>80%</b></td><td align="center">60 to 100</td><td align="center"><b>0%</b></td><td align="center">0%</td></tr>
+</table>
+
+<sub>Task success: the right decision and, for answers, every expected fact with no wrong ones. Same index, embedder and deterministic answer composer for every system.</sub>
+
+> [!WARNING]
+> **Read these numbers with care.**
+> - The development split was written alongside the system and tuned on, so 100% there only shows the mechanisms work on those cases.
+> - The held-out split was written afterwards and run once without tuning. Its confidence intervals overlap with the baselines', so **the difference is not statistically established** at this size.
+> - Baselines use a deterministic answerer and may behave differently with a real LLM.
+> - Leakage is 0% everywhere because access control is enforced for every system by design.
+> - The held-out failures, including one serious one, are listed in [docs/limitations.md](docs/limitations.md).
+
+```bash
+make eval       # development split  →  evaluation/reports/acme_pilot_main/report.md
+make holdout    # held-out split     →  evaluation/reports/acme_holdout/report.md
+```
+
+<br>
+
+## 📚 Documentation
+
+| | Guide | What's inside |
+|:-:|---|---|
+| 🏗️ | [Architecture](docs/architecture.md) | Request lifecycle, modules, extension points, design decisions |
+| 🔬 | [Evidence model](docs/evidence-model.md) | Every score, rule, threshold and reason code |
+| 🏢 | [Adapting to your enterprise](docs/adapting.md) | Metadata, permissions, domain model, calibration, launch checklist |
+| 🔐 | [Security model](docs/security.md) | Threats, controls and known gaps |
+| 🚢 | [Deployment](docs/deployment.md) | Configuration, Docker, providers, scaling, observability |
+| 📡 | [API reference](docs/api.md) | Endpoints, request and response shapes |
+| 📊 | [Evaluation](docs/evaluation.md) | Systems, annotation schema, metrics including ECA and EDA |
+| ⚠️ | [Known limitations](docs/limitations.md) | What fails today and why |
+| 🎓 | [Research notes](docs/research/novelty-and-literature.md) | Novelty discipline, hypotheses, literature matrix |
+
+<details>
+<summary><b>🗂️ Repository layout</b></summary>
+<br>
 
 ```text
 cirrus-rag/
-├── apps/
-│   ├── api/                 # ASGI entry point (uvicorn apps.api.main:app)
-│   └── demo/                # demo walkthrough script
 ├── cirrus/
-│   ├── api/                 # FastAPI service and static demo UI
-│   ├── ingestion/           # pipeline, chunking, connectors
-│   ├── parsing/             # format parsers
-│   ├── indexing/            # stores, vector/BM25/Qdrant/OpenSearch, graph, embeddings
-│   ├── retrieval/           # hybrid retrieval, fusion, reranking, graph expansion
-│   ├── query_planning/      # query analysis, decomposition, adaptive planner
-│   ├── evidence/            # evidence intelligence engine
-│   ├── conflict_resolution/ # claim extraction, conflict detection and resolution
-│   ├── sufficiency/         # coverage and decision policy
-│   ├── generation/          # LLM clients, prompts, grounded generator, verifier
-│   ├── security/            # ACL policy, authentication, injection guard
-│   ├── observability/       # tracing, audit log, cost
-│   ├── pipeline.py          # the orchestrator (explicit state machine)
+│   ├── api/                  FastAPI service and demo UI
+│   ├── ingestion/            pipeline, chunking, connectors
+│   ├── parsing/              format parsers
+│   ├── indexing/             stores, vector, BM25, Qdrant, OpenSearch, graph, embeddings
+│   ├── retrieval/            hybrid search, fusion, reranking, graph expansion
+│   ├── query_planning/       analysis, decomposition, adaptive planner
+│   ├── evidence/             evidence intelligence engine
+│   ├── conflict_resolution/  claim extraction, conflict detection and resolution
+│   ├── sufficiency/          coverage and decision policy
+│   ├── generation/           LLM clients, prompts, grounded generator, verifier
+│   ├── security/             ACL policy, authentication, injection guard
+│   ├── observability/        tracing, audit log, cost
+│   ├── pipeline.py           the orchestrator, an explicit state machine
 │   └── cli.py
 ├── evaluation/
-│   ├── datasets/acme/       # corpus, manifest, dev and held-out queries
-│   ├── baselines/           # baselines and ablations as configuration
-│   ├── metrics/             # retrieval, answer, ECA, EDA, security, efficiency
-│   ├── experiments/         # runner and experiment configs
-│   └── reports/             # generated reports (committed for reference)
-├── configs/                 # default, production, docker, domain, governance, principals
-├── docs/                    # architecture, evidence model, security, deployment, evaluation
-├── notebooks/               # quick-start notebook
+│   ├── datasets/acme/        corpus, manifest, development and held-out queries
+│   ├── baselines/            baselines and ablations as configuration
+│   ├── metrics/              retrieval, answers, ECA, EDA, security, efficiency
+│   ├── experiments/          runner and experiment configs
+│   └── reports/              generated reports
+├── configs/                  default, production, docker, domain, governance, principals
+├── apps/                     ASGI entry point and demo script
+├── docs/                     guides and diagrams
+├── notebooks/                quick-start notebook
 └── tests/
 ```
 
-## Documentation
+</details>
 
-* [Architecture](docs/architecture.md)
-* [Evidence model, scoring and decision policy](docs/evidence-model.md)
-* [Adapting CIRRUS-RAG to your enterprise](docs/adapting.md)
-* [Security model](docs/security.md)
-* [Deployment and operations](docs/deployment.md)
-* [API reference](docs/api.md)
-* [Evaluation methodology](docs/evaluation.md)
-* [Known limitations](docs/limitations.md)
-* [Research notes: novelty discipline and literature matrix](docs/research/novelty-and-literature.md)
+<br>
 
-## Contributing and licence
+## 🛣️ Roadmap
 
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under the [Apache License 2.0](LICENSE).
+- [x] Evidence profiles, conflict resolution and sufficiency control
+- [x] Baselines, ablations, ECA and EDA metrics
+- [x] API, CLI, Docker, CI
+- [ ] Treat implicit organisation-wide questions as aggregations ([limitations](docs/limitations.md))
+- [ ] Embedding-based metric and synonym matching
+- [ ] Entailment-based claim verification
+- [ ] Learned, calibrated sufficiency policy
+- [ ] Connectors for SharePoint, Confluence and Google Drive
+- [ ] A benchmark of 1,000 or more annotated queries across several domains
 
-If you use CIRRUS-RAG in research, please cite the repository (see [CITATION.cff](CITATION.cff)).
+<br>
+
+## 🤝 Contributing
+
+Contributions are welcome. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** first. Access control, audit and verification are never traded for a better score, changes come with benchmark results, and the held-out split is never tuned on. Security issues go through **[SECURITY.md](SECURITY.md)**.
+
+<br>
+
+<p align="center">
+  <sub>Licensed under <a href="LICENSE">Apache 2.0</a> · cite via <a href="CITATION.cff">CITATION.cff</a> · all demo data is fictional</sub>
+</p>

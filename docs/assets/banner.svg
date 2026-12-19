@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="0.55" stop-color="#0f1a33"/>
+      <stop offset="1" stop-color="#151a3d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="400" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="22" fill="url(#dots)"/>
+  <rect width="1280" height="400" rx="22" fill="url(#glow)"/>
+
+  <!-- wordmark -->
+  <g transform="translate(70,0)">
+    <text x="0" y="150" font-size="86" font-weight="800" fill="#f8fafc" letter-spacing="1">CIRRUS<tspan fill="#93b4fb">-RAG</tspan></text>
+    <text x="2" y="198" font-size="21" font-weight="500" fill="#cbd5e1">Evidence-intelligent retrieval for enterprise knowledge</text>
+    <text x="2" y="236" font-size="15" fill="#94a3b8" letter-spacing="0.4">Conflict-aware · Integrity- and Recency-sensitive Retrieval</text>
+    <text x="2" y="258" font-size="15" fill="#94a3b8" letter-spacing="0.4">with Uncertainty-aware Synthesis</text>
+    <g transform="translate(2,296)" font-size="13" font-weight="600">
+      <rect width="118" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+      <text x="59" y="20" text-anchor="middle" fill="#e2e8f0">Authorised</text>
+      <rect x="128" width="104" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+      <text x="180" y="20" text-anchor="middle" fill="#e2e8f0">Current</text>
+      <rect x="242" width="128" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+      <text x="306" y="20" text-anchor="middle" fill="#e2e8f0">Consistent</text>
+      <rect x="380" width="118" height="30" rx="15" fill="#1e293b" stroke="#334155"/>
+      <text x="439" y="20" text-anchor="middle" fill="#e2e8f0">Sufficient</text>
+    </g>
+  </g>
+
+  <!-- documents -->
+  <g font-size="12" font-weight="600">
+    <g transform="translate(700,62)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#22c55e" stroke-opacity="0.7"/>
+      <rect x="12" y="12" width="14" height="18" rx="2" fill="#22c55e" fill-opacity="0.85"/>
+      <text x="36" y="20" fill="#e2e8f0">Policy v3.0</text>
+      <text x="36" y="34" fill="#86efac" font-weight="500" font-size="11">current · approved</text>
+    </g>
+    <g transform="translate(700,114)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#475569"/>
+      <rect x="12" y="12" width="14" height="18" rx="2" fill="#64748b"/>
+      <text x="36" y="20" fill="#94a3b8" text-decoration="line-through">Policy v2.0</text>
+      <text x="36" y="34" fill="#94a3b8" font-weight="500" font-size="11">superseded</text>
+    </g>
+    <g transform="translate(700,166)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#f59e0b" stroke-opacity="0.7"/>
+      <rect x="12" y="12" width="14" height="18" rx="2" fill="#f59e0b" fill-opacity="0.85"/>
+      <text x="36" y="20" fill="#e2e8f0">Budget review</text>
+      <text x="36" y="34" fill="#fcd34d" font-weight="500" font-size="11">draft · conflicts</text>
+    </g>
+    <g transform="translate(700,218)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#ef4444" stroke-opacity="0.7"/>
+      <rect x="12" y="12" width="14" height="18" rx="2" fill="#ef4444" fill-opacity="0.85"/>
+      <text x="36" y="20" fill="#e2e8f0">Team wiki</text>
+      <text x="36" y="34" fill="#fca5a5" font-weight="500" font-size="11">prompt injection</text>
+    </g>
+    <g transform="translate(700,270)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <g transform="translate(12,11)" fill="none" stroke="#a78bfa" stroke-width="2">
+        <rect x="1" y="8" width="13" height="11" rx="2" fill="#a78bfa" fill-opacity="0.3"/>
+        <path d="M4 8 V5 a3.5 3.5 0 0 1 7 0 V8"/>
+      </g>
+      <text x="36" y="20" fill="#e2e8f0">Salary bands</text>
+      <text x="36" y="34" fill="#c4b5fd" font-weight="500" font-size="11">restricted</text>
+    </g>
+    <g transform="translate(700,322)">
+      <rect width="150" height="42" rx="9" fill="#132036" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <rect x="12" y="12" width="14" height="18" rx="2" fill="#38bdf8" fill-opacity="0.85"/>
+      <text x="36" y="20" fill="#e2e8f0">Finance ledger</text>
+      <text x="36" y="34" fill="#7dd3fc" font-weight="500" font-size="11">system of record</text>
+    </g>
+  </g>
+
+  <!-- flows in -->
+  <g fill="none" stroke="#475569" stroke-width="1.6">
+    <path d="M852 83 C 900 83, 905 200, 952 206"/>
+    <path d="M852 135 C 895 135, 905 200, 952 208"/>
+    <path d="M852 187 C 890 187, 910 205, 952 210"/>
+    <path d="M852 239 C 890 239, 910 214, 952 212"/>
+    <path d="M852 291 C 895 291, 905 220, 952 214"/>
+    <path d="M852 343 C 900 343, 905 222, 952 216"/>
+  </g>
+
+  <!-- evidence layer prism -->
+  <g transform="translate(1000,211)">
+    <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="#0f172a" stroke="url(#prism)" stroke-width="3"/>
+    <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="url(#prism)" fill-opacity="0.14"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">Evidence</text>
+    <text x="0" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">layer</text>
+  </g>
+
+  <!-- decisions -->
+  <g fill="none" stroke-width="2">
+    <path d="M1054 196 C 1080 160, 1085 120, 1110 118" stroke="#22c55e"/>
+    <path d="M1054 205 C 1080 190, 1088 176, 1110 176" stroke="#38bdf8"/>
+    <path d="M1054 217 C 1080 232, 1088 246, 1110 246" stroke="#a78bfa"/>
+    <path d="M1054 226 C 1080 262, 1085 302, 1110 304" stroke="#f87171"/>
+  </g>
+  <g font-size="12" font-weight="800" letter-spacing="0.6">
+    <rect x="1110" y="102" width="134" height="32" rx="16" fill="#22c55e" fill-opacity="0.16" stroke="#22c55e"/>
+    <text x="1177" y="123" text-anchor="middle" fill="#86efac">ANSWER</text>
+    <rect x="1110" y="160" width="134" height="32" rx="16" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8"/>
+    <text x="1177" y="181" text-anchor="middle" fill="#7dd3fc">RETRIEVE MORE</text>
+    <rect x="1110" y="230" width="134" height="32" rx="16" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa"/>
+    <text x="1177" y="251" text-anchor="middle" fill="#c4b5fd">CLARIFY</text>
+    <rect x="1110" y="288" width="134" height="32" rx="16" fill="#f87171" fill-opacity="0.16" stroke="#f87171"/>
+    <text x="1177" y="309" text-anchor="middle" fill="#fca5a5">ABSTAIN</text>
+  </g>
+</svg>

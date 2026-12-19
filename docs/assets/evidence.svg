@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1020"/><stop offset="1" stop-color="#121a35"/></linearGradient></defs>
+<rect width="1280" height="500" rx="22" fill="url(#bg)"/>
+<text x="40" y="50" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.2">EVIDENCE STATE  X(e, q, u) = (A, T, I, C, P, R)</text>
+<text x="40" y="82" font-size="20" font-weight="600" fill="#f1f5f9">‘How many days of annual leave do employees get?’</text>
+<g transform="translate(40,100)"><rect width="610" height="30" rx="15" fill="#22c55e" fill-opacity="0.12" stroke="#22c55e" stroke-opacity="0.6"/>
+<text x="16" y="20" font-size="13.5" fill="#bbf7d0"><tspan font-weight="800" fill="#86efac">ANSWER</tspan>   Employees are entitled to 25 days of annual leave per year.</text></g>
+<g transform="translate(960,92)" font-size="12" fill="#94a3b8"><rect width="280" height="42" rx="10" fill="#0d1424" stroke="#334155"/>
+<g transform="translate(14,13)" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="1" y="7" width="12" height="10" rx="2" fill="#a78bfa" fill-opacity="0.3"/><path d="M4 7 V5 a3 3 0 0 1 6 0 V7"/></g>
+<text x="38" y="19" fill="#e2e8f0" font-weight="600">P is a hard gate, not a score</text><text x="38" y="34">checked in the index and again on output</text></g>
+
+<g transform="translate(40,160)" opacity="1">
+<rect width="290" height="300" rx="14" fill="#0d1424" stroke="#22c55e" stroke-opacity="0.9" stroke-width="2"/>
+<text x="18" y="32" font-size="15" font-weight="700" fill="#f1f5f9">Annual Leave Policy</text>
+<text x="18" y="52" font-size="12" fill="#94a3b8">v3.0 · official policy · approved</text>
+<text x="18" y="80" font-size="12" fill="#94a3b8">claim</text><text x="58" y="80" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', Menlo, monospace">25 days</text>
+<text x="18" y="112" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">A</tspan>  Authority</text>
+<rect x="124" y="103" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="103" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="112" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="138" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">T</tspan>  Temporal</text>
+<rect x="124" y="129" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="129" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="138" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="164" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">I</tspan>  Integrity</text>
+<rect x="124" y="155" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="155" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="164" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="190" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">C</tspan>  Relevance</text>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="190" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="216" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">K</tspan>  Consistency</text>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="216" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<line x1="18" y1="236" x2="272" y2="236" stroke="#1e293b"/>
+<text x="18" y="256" font-size="12" fill="#94a3b8">suitability S</text><text x="272" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<rect x="18" y="266" width="47" height="22" rx="11" fill="#22c55e" fill-opacity="0.16" stroke="#22c55e"/><text x="41" y="281" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.6" fill="#86efac">USED</text>
+<text x="71" y="281" font-size="11.5" fill="#94a3b8">current</text>
+</g>
+<g transform="translate(350,160)" opacity="0.92">
+<rect width="290" height="300" rx="14" fill="#0d1424" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="18" y="32" font-size="15" font-weight="700" fill="#f1f5f9">Annual Leave Policy</text>
+<text x="18" y="52" font-size="12" fill="#94a3b8">v2.0 · official policy · approved</text>
+<text x="18" y="80" font-size="12" fill="#94a3b8">claim</text><text x="58" y="80" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', Menlo, monospace">20 days</text>
+<text x="18" y="112" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">A</tspan>  Authority</text>
+<rect x="124" y="103" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="103" width="98" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="112" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.98</text>
+<text x="18" y="138" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">T</tspan>  Temporal</text>
+<rect x="124" y="129" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="129" width="10" height="10" rx="5" fill="#ef4444"/>
+<text x="272" y="138" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.10</text>
+<text x="18" y="164" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">I</tspan>  Integrity</text>
+<rect x="124" y="155" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="155" width="80" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="164" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.80</text>
+<text x="18" y="190" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">C</tspan>  Relevance</text>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="190" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="216" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">K</tspan>  Consistency</text>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="207" width="20" height="10" rx="5" fill="#ef4444"/>
+<text x="272" y="216" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.20</text>
+<line x1="18" y1="236" x2="272" y2="236" stroke="#1e293b"/>
+<text x="18" y="256" font-size="12" fill="#94a3b8">suitability S</text><text x="272" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', monospace">0.71</text>
+<rect x="18" y="266" width="88" height="22" rx="11" fill="#94a3b8" fill-opacity="0.16" stroke="#94a3b8"/><text x="62" y="281" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.6" fill="#cbd5e1">SET ASIDE</text>
+<text x="112" y="281" font-size="11.5" fill="#94a3b8">expired, replaced by v3.0</text>
+</g>
+<g transform="translate(660,160)" opacity="0.92">
+<rect width="290" height="300" rx="14" fill="#0d1424" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="18" y="32" font-size="15" font-weight="700" fill="#f1f5f9">Annual Leave Policy (copy)</text>
+<text x="18" y="52" font-size="12" fill="#94a3b8">SharePoint · unversioned</text>
+<text x="18" y="80" font-size="12" fill="#94a3b8">claim</text><text x="58" y="80" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', Menlo, monospace">25 days</text>
+<text x="18" y="112" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">A</tspan>  Authority</text>
+<rect x="124" y="103" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="103" width="71" height="10" rx="5" fill="#f59e0b"/>
+<text x="272" y="112" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.71</text>
+<text x="18" y="138" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">T</tspan>  Temporal</text>
+<rect x="124" y="129" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="129" width="80" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="138" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.80</text>
+<text x="18" y="164" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">I</tspan>  Integrity</text>
+<rect x="124" y="155" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="155" width="80" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="164" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.80</text>
+<text x="18" y="190" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">C</tspan>  Relevance</text>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="190" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<text x="18" y="216" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">K</tspan>  Consistency</text>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="216" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">1.00</text>
+<line x1="18" y1="236" x2="272" y2="236" stroke="#1e293b"/>
+<text x="18" y="256" font-size="12" fill="#94a3b8">suitability S</text><text x="272" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', monospace">0.86</text>
+<rect x="18" y="266" width="88" height="22" rx="11" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8"/><text x="62" y="281" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.6" fill="#7dd3fc">DUPLICATE</text>
+<text x="112" y="281" font-size="11.5" fill="#94a3b8">same text as v3.0</text>
+</g>
+<g transform="translate(970,160)" opacity="0.92">
+<rect width="290" height="300" rx="14" fill="#0d1424" stroke="#ef4444" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="18" y="32" font-size="15" font-weight="700" fill="#f1f5f9">Leave tips</text>
+<text x="18" y="52" font-size="12" fill="#94a3b8">team wiki · unreviewed</text>
+<text x="18" y="80" font-size="12" fill="#94a3b8">claim</text><text x="58" y="80" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', Menlo, monospace">40 days</text>
+<text x="18" y="112" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">A</tspan>  Authority</text>
+<rect x="124" y="103" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="103" width="26" height="10" rx="5" fill="#ef4444"/>
+<text x="272" y="112" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.26</text>
+<text x="18" y="138" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">T</tspan>  Temporal</text>
+<rect x="124" y="129" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="129" width="80" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="138" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.80</text>
+<text x="18" y="164" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">I</tspan>  Integrity</text>
+<rect x="124" y="155" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="155" width="3" height="10" rx="5" fill="#ef4444"/>
+<text x="272" y="164" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.00</text>
+<text x="18" y="190" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">C</tspan>  Relevance</text>
+<rect x="124" y="181" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="181" width="67" height="10" rx="5" fill="#f59e0b"/>
+<text x="272" y="190" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.67</text>
+<text x="18" y="216" font-size="12" fill="#cbd5e1"><tspan font-weight="800" fill="#e2e8f0">K</tspan>  Consistency</text>
+<rect x="124" y="207" width="100" height="10" rx="5" fill="#1e293b"/>
+<rect x="124" y="207" width="80" height="10" rx="5" fill="#38bdf8"/>
+<text x="272" y="216" text-anchor="end" font-size="12" fill="#94a3b8" font-family="'DejaVu Sans Mono', monospace">0.80</text>
+<line x1="18" y1="236" x2="272" y2="236" stroke="#1e293b"/>
+<text x="18" y="256" font-size="12" fill="#94a3b8">suitability S</text><text x="272" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#e2e8f0" font-family="'DejaVu Sans Mono', monospace">0.51</text>
+<rect x="18" y="266" width="104" height="22" rx="11" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444"/><text x="70" y="281" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.6" fill="#fca5a5">QUARANTINED</text>
+<text x="128" y="281" font-size="11.5" fill="#94a3b8">prompt injection detected</text>
+</g>
+<text x="40" y="480" font-size="12" fill="#64748b">Values from the Acme demo corpus with the default (uncalibrated) weights. S = 0.25·A + 0.2·T + 0.15·I + 0.3·C + 0.1·K for authorised evidence; hard exclusions apply regardless of S.</text>
+</svg>
