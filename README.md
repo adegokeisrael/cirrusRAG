@@ -273,7 +273,7 @@ The full walkthrough, with a connector example and a production checklist, is in
 | Reranker | None · lexical · BGE cross-encoder |
 | Generator | Deterministic extractive · OpenAI-compatible (OpenAI, vLLM, TGI, LM Studio, Together, Groq) · Anthropic · Ollama |
 | Identity | API keys (hashed) · identity-gateway headers |
-| Observability | Response usage and decision trace · JSONL audit log · OpenTelemetry |
+| Observability | Response usage and decision trace · JSONL audit logs · OpenTelemetry |
 
 </details>
 
