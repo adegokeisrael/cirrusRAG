@@ -35,7 +35,7 @@ postgres = ["sqlalchemy>=2.0", "psycopg[binary]>=3.1"]
 sql = ["sqlalchemy>=2.0"]
 embeddings = ["sentence-transformers>=3.0"]
 otel = ["opentelemetry-api>=1.24", "opentelemetry-sdk>=1.24", "opentelemetry-exporter-otlp>=1.24"]
-dev = ["pytest>=8", "ruff>=0.5", "sqlalchemy>=2.0", "qdrant-client>=1.9", "pymupdf>=1.24", "python-docx>=1.1", "openpyxl>=3.1"]
+dev = ["pytest>=8", "ruff==0.16.9", "sqlalchemy>=2.0", "qdrant-client>=1.9", "pymupdf>=1.24", "python-docx>=1.1", "openpyxl>=3.1"]
 all = ["cirrus-rag[parsers,qdrant,opensearch,postgres,embeddings,otel]"]
 
 [project.scripts]
